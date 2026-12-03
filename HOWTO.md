@@ -109,7 +109,7 @@ source only when it is due, and score only scores what is new.
 
 ## Part 3. Approving posts (start after a few days of part 2)
 
-Every post is written by the studio (part 9): one Opus session per piece,
+Every post is written by the studio (part 9): one Fable 5.2 session per piece,
 researched, fact-checked and with designed cards. The older single drafter
 (`run_draft.py`), the swarm and its A/B pick page, the claim checker
 (`run_verify.py`) and the voice report were retired; the studio is the only writer.
@@ -665,10 +665,10 @@ Python through the firewall, find the PC's address with `ipconfig` (the
 on the phone. Anyone else on that Wi-Fi could open it too, so don't use this
 on a network you share with strangers.
 
-## Part 9. The studio: one Opus session per post
+## Part 9. The studio: one Fable 5.2 session per post
 
 The studio is how the account's best posts get made now. Each piece is ONE Claude
-Code session on Opus 5.5 at max effort, the same way the Merck SPR2015, Summit
+Code session on Fable 5.2 at high effort, the same way the Merck SPR2015, Summit
 catalyst map and next-gen CTLA-4 posts were made by hand in a chat. The session
 researches the topic and writes a fact base with every source. It then writes a
 long post (or a thread of long posts), designs the cards, and a cold fact-check
@@ -681,20 +681,20 @@ empty areas, all handed back to the session to fix. Nothing posts from here: "Pu
 and long posts need X Premium.
 
 A piece is made in **steps**, each on the model and effort you choose in
-`steps:` in `studio\config.yaml` (shipped: Opus 5.5 writes, Sonnet 5.5 does the
+`steps:` in `studio\config.yaml` (shipped: Fable 5.2 writes, Sonnet 5.5 does the
 research and checks, Haiku 4.5 lists the claims):
 
 | Step | Who | Shipped |
 |---|---|---|
-| plan | Opus session: 10-25 research questions in `research_plan.json` | high |
+| plan | Fable session: 10-25 research questions in `research_plan.json` | high |
 | gather_light | the app, one call per lookup, numbers or catalyst question | Sonnet 5.5 medium, 12 turns |
 | gather_deep | the app, one call per trial or deal question | Sonnet 5.5 medium, 12 turns |
-| factbase | Opus session: reads `gather.md`, checks the key sources, writes the fact base | max |
-| post | Opus session: the post, the cards, piece.json | max |
+| factbase | Fable session: reads `gather.md`, checks the key sources, writes the fact base | high |
+| post | Fable session: the post, the cards, piece.json | high |
 | claim_list | the app: every checkable claim of the post and cards | Haiku 4.5 |
 | claim_check | the app: 10 claims per call, checked on the web | Sonnet 5.5 medium |
-| settle | Opus session: fixes what the checks flagged, writes factcheck.md | high |
-| polish | Opus session: the app's checks and the card review | high |
+| settle | Fable session: fixes what the checks flagged, writes factcheck.md | high |
+| polish | Fable session: the app's checks and the card review | high |
 
 The app runs its calls side by side (`parallel: 6`), each with a turn cap and a
 time limit, so no step can run on for hours. Every piece keeps the settings it
