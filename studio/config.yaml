@@ -5,9 +5,14 @@
 # account's best posts were made by hand. The app picks the topic, asks for variety,
 # checks the result and puts it in the approval queue. Posting stays manual.
 
-# The writer. Opus 5.5 at max effort for every stage: the account is judged on these.
-model: claude-opus-5-5
-effort: max                     # low | medium | high | xhigh | max
+# The writer: Fable 5.2 ($8/$40 per MTok, twice Opus 5.5's $4/$20). The one place the extra
+# capability pays: the fact base, the post and its fact-check settling are what the account is
+# judged on. Fable 5.2's own guidance is to start at `high` and use `max` only where a gain is
+# measured, so the heavy steps below dropped from max to high: fewer thinking tokens offsets
+# part of the 2x rate. Watch the studio page's per-step cost; put `claude-opus-5-5` back here
+# (and `max` on the heavy steps) to revert.
+model: claude-fable-5-2
+effort: high                    # low | medium | high | xhigh | max
 
 # Pieces written at once. Each studio run takes one of this many writing slots
 # (<workspace>/.studio.lock, .studio.lock.2, ...) and works on one piece at a time; a run
@@ -83,11 +88,11 @@ steps:
   enabled: true
   parallel: 6                   # app calls at once
   plan:     {effort: high}      # the writer: the research questions
-  factbase: {effort: max}       # the writer: the fact base from the answers
-  post:     {effort: max}       # the writer: the post, the cards, piece.json
+  factbase: {effort: high}      # the writer: the fact base from the answers
+  post:     {effort: high}      # the writer: the post, the cards, piece.json
   settle:   {effort: high}      # the writer: what the claim checks flagged
   polish:   {effort: high}      # the writer: the app's checks and the card review
-  revise:   {effort: max}       # the writer: the editor's revision
+  revise:   {effort: high}      # the writer: the editor's revision
   gather_light:                 # Haiku 4.5 ran out of turns on 15 of 16 questions (piece 31)
     model: claude-sonnet-5-5
     effort: medium
@@ -184,8 +189,8 @@ render:
 radar:
   enabled: true
   scan_every_hours: 20          # one scan a day at most; "Scan now" ignores it
-  model: ""                     # blank = the writer's model above
-  effort: ""                    # blank = the writer's effort above
+  model: claude-opus-5-5        # pinned: a daily web scan, kept on Opus (blank would follow the writer to Fable)
+  effort: max                   # as before
   timeout_minutes: 40           # one scan's limit
   max_topics: 8
   min_new_topics: 3             # a scan run is repeated until this many untaken topics are not
